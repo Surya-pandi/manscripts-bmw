@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg: #080808;
+  --surface: #111111;
+  --surface-hover: #181818;
+  --text: #F5F5F5;
+  --muted-text: #9A9A9A;
+  --border: #1E1E1E;
+  --border-light: rgba(255, 255, 255, 0.12);
+  --m-blue: #0066B1;
+  --m-navy: #002B66;
+  --m-red: #E2001A;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+  width: 100%;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333333;
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* M Stripe decorative bar */
+.m-stripe {
+  height: 3px;
+  display: inline-flex;
+  width: 48px;
+}
+.m-stripe .s1 { flex: 1; background-color: var(--m-blue); }
+.m-stripe .s2 { flex: 1; background-color: var(--m-navy); }
+.m-stripe .s3 { flex: 1; background-color: var(--m-red); }
+
+/* Glass effects */
+.glass-nav {
+  background: rgba(8, 8, 8, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-nav.transparent {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+}
+
+/* Responsive Utilities */
+@media (max-width: 768px) {
+  .hide-on-mobile {
+    display: none !important;
+  }
+  .mobile-nav-padding {
+    padding: 16px 20px !important;
+  }
+  .mobile-section-padding {
+    padding: 70px 20px !important;
+  }
+  .mobile-hero-padding {
+    padding: 60px 20px !important;
+  }
+  .mobile-hud-pos {
+    left: 20px !important;
+    bottom: 20px !important;
+  }
+  .mobile-cue-pos {
+    right: 20px !important;
+    bottom: 20px !important;
+  }
+  .mobile-grid-1col {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+  .mobile-specs-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+  .mobile-btn-full {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-only {
+    display: none !important;
+  }
+}
